@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe8f0">
+<title>To My Love 💗</title>
+<style>
+:root{--pink:#f5a9c4;--deep:#a83d68;--rose:#d96c94;--cream:#fff8fa;--ink:#633449;--soft:#ffe5ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#fff 0,#fff1f6 35%,#ffe1ec 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.heart{position:absolute;bottom:-35px;color:#e77da3;opacity:.55;animation:floatUp linear forwards}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:30px 18px;position:relative}
+.screen.active{display:flex;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{width:min(760px,100%);background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 60px #b9577b20;border-radius:28px;padding:clamp(24px,5vw,54px);text-align:center;backdrop-filter:blur(10px);position:relative;z-index:2}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:#bd6c8b;font:11px Arial,sans-serif}
+h1{font-size:clamp(2.7rem,9vw,5.5rem);line-height:.98;margin:16px 0;color:var(--deep);font-weight:normal}
+h2{font-size:clamp(2rem,6vw,3.2rem);font-weight:normal;color:var(--deep);margin:10px 0 16px}
+p{font-size:1.08rem;line-height:1.75}
+.script{font-style:italic;color:#bd6487}
+.btn{border:0;border-radius:999px;background:linear-gradient(135deg,#e98eaf,#d96c94);color:white;padding:14px 25px;box-shadow:0 8px 20px #d96c9440;transition:.2s;font:600 14px Arial,sans-serif;letter-spacing:.03em;margin:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px #d96c9455}
+.btn.secondary{background:#fff;color:var(--deep);border:1px solid #f2bfd0;box-shadow:none}
+input{width:min(320px,100%);padding:14px 18px;border:1px solid #efbfd0;border-radius:999px;text-align:center;background:#fff8fb;color:var(--ink);outline:none}
+input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #f5a9c433}
+.small{font:12px Arial,sans-serif;color:#a87589}
+.decor{font-size:30px;letter-spacing:12px;color:#e89bb7}
+.topline{position:absolute;top:18px;left:0;right:0;text-align:center;font:11px Arial,sans-serif;letter-spacing:.16em;color:#bd7892}
+.progress{height:4px;background:#f7d5e1;border-radius:8px;overflow:hidden;margin:22px auto 0;max-width:220px}
+.progress span{display:block;height:100%;width:0;background:#d96c94;transition:width .5s}
+.letter{background:#fffafc;border:1px solid #f6d6e1;border-radius:18px;padding:24px;text-align:left;line-height:1.9;box-shadow:inset 0 0 30px #fcebf1}
+.timeline{display:grid;gap:14px;text-align:left;margin:25px auto;max-width:520px}
+.moment{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;background:#fff8fb;border:1px solid #f7dce6;padding:15px;border-radius:16px}
+.dot{width:34px;height:34px;border-radius:50%;background:#fbe0e9;display:grid;place-items:center;color:#c35d82}
+.moment strong{color:#a83d68}
+.cake-wrap{margin:28px auto 12px;max-width:320px}
+.cake{position:relative;height:190px}
+.plate{position:absolute;bottom:8px;left:8%;width:84%;height:18px;background:#f2c7d6;border-radius:50%;box-shadow:0 7px 0 #e8aabe}
+.layer{position:absolute;left:18%;width:64%;height:65px;background:linear-gradient(#ffcfdf,#f39bb8);border-radius:12px 12px 18px 18px;bottom:24px;box-shadow:inset 0 -8px #e77fa2}
+.layer:before{content:"";position:absolute;top:0;left:0;right:0;height:18px;background:#fff5f8;border-radius:50%}
+.candle{position:absolute;bottom:88px;left:50%;width:9px;height:48px;background:repeating-linear-gradient(45deg,#fff 0 5px,#e78cac 5px 10px);border-radius:4px;transform:translateX(-50%)}
+.flame{position:absolute;bottom:136px;left:50%;width:18px;height:25px;background:radial-gradient(ellipse at 50% 70%,#fff6b0 0 20%,#ffb64d 45%,#ff7d67 70%);border-radius:60% 40% 60% 40%;transform:translateX(-50%) rotate(45deg);filter:drop-shadow(0 0 9px #ffb44f);animation:flicker .7s infinite alternate}
+@keyframes flicker{to{transform:translateX(-50%) rotate(35deg) scale(.86)}}
+.flame.out{display:none}
+.scratchbox{position:relative;max-width:420px;height:190px;margin:24px auto;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#fff2f7,#ffe0eb);border:1px solid #f1c4d4}
+.reveal{position:absolute;inset:0;display:grid;place-items:center;padding:25px;font-size:1.3rem;color:#a83d68;font-style:italic}
+#scratchCanvas {position:absolute;inset:0;width:100%;height:100%;display: block;z-index: 2; touch-action:none;cursor:crosshair}
+.music{position:fixed;right:15px;top:15px;z-index:10;border:1px solid #f1c4d4;background:#ffffffd9;color:#a83d68;border-radius:999px;padding:10px 13px;font:12px Arial,sans-serif}
+.final{font-size:clamp(1.4rem,4vw,2rem);line-height:1.6;color:#a83d68}
+.hidden{display:none!important}
+@media(max-width:480px){.panel{border-radius:22px}.letter{padding:18px}.music{top:auto;bottom:14px}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<button class="music" id="musicBtn" aria-label="Toggle birthday music">♫ Play music</button>
+
+<section class="screen active" id="welcome">
+ <div class="panel">
+  <div class="decor">♡ ✧ ♡</div><div class="eyebrow">A little something made just for you</div>
+  <h1>To My Love</h1>
+  <p class="script">A tiny world, filled with a whole lot of love.</p>
+  <p>Before you step in, there's one little secret to unlock…</p>
+  <input id="password" type="password" placeholder="Enter your secret word" autocomplete="off">
+  <div><button class="btn" id="unlock">Unlock my surprise ♡</button></div>
+  <div class="small" id="passHint">Hint: the sweetest name I call you.</div>
+  <div class="small" id="passError" style="color:#c04b72"></div>
+  <div class="progress"><span style="width:8%"></span></div>
+ </div>
+</section>
+
+<section class="screen" id="intro">
+ <div class="panel">
+  <div class="eyebrow">December 10, 2026</div><h1>Happy Birthday,<br>Aishwarya! 💗</h1>
+  <p class="script">My Bubu, today the world gets to celebrate you.</p>
+  <p>I made a few little surprises. Take your time, enjoy every one, and remember that every detail comes with love.</p>
+  <button class="btn" data-next="letter">Begin our little journey →</button>
+ </div>
+</section>
+
+<section class="screen" id="letter">
+ <div class="panel">
+  <div class="eyebrow">A letter from my heart</div><h2>To my Bubu ♡</h2>
+  <div class="letter">
+   My dearest Aishwarya,<br><br>
+   Happy birthday, Bubu. I hope today brings you the same warmth, happiness, and beautiful little moments that you bring into my life. You deserve to feel celebrated, appreciated, and loved — not just today, but every single day.<br><br>
+   Thank you for being you: for your smile, your presence, and all the moments that become special simply because they are shared with you. I hope this new year of your life is full of dreams coming true, unexpected joy, and countless reasons to smile.<br><br>
+   If I could wish one thing for you, it would be that you always see yourself with the kindness and wonder that I see in you.<br><br>
+   With all my love,<br><span class="script">Sumit ♡</span>
+  </div>
+  <button class="btn" data-next="timeline">Keep going →</button>
+ </div>
+</section>
+
+<section class="screen" id="timeline">
+ <div class="panel">
+  <div class="eyebrow">Little moments, big feelings</div><h2>Our story ♡</h2>
+  <p class="small">A few chapters in a story I'm grateful to be part of.</p>
+  <div class="timeline">
+   <div class="moment"><div class="dot">✉</div><div><strong>The beginning</strong><br><span>When a simple hello started becoming something special.</span></div></div>
+   <div class="moment"><div class="dot">☀</div><div><strong>The little things</strong><br><span>Every conversation, laugh, and ordinary moment that became a favourite.</span></div></div>
+   <div class="moment"><div class="dot">♡</div><div><strong>My favourite person</strong><br><span>Realising that the best memories are the ones with you in them.</span></div></div>
+   <div class="moment"><div class="dot">∞</div><div><strong>More to come</strong><br><span>So many more birthdays, adventures, and memories waiting for us.</span></div></div>
+  </div>
+  <button class="btn" data-next="scratch">There's one more secret →</button>
+ </div>
+</section>
+
+<section class="screen" id="scratch">
+ <div class="panel">
+  <div class="eyebrow">A hidden little message</div><h2>Scratch to reveal ✨</h2>
+  <p>Use your finger or mouse to gently scratch the pink layer.</p>
+  <div class="scratchbox"><div class="reveal">You are my favourite kind of magic, Bubu. I hope you never forget how loved you are. 💗</div><canvas id="scratchCanvas"></canvas></div>
+  <p class="small" id="scratchHint">Keep scratching — your surprise is underneath!</p>
+  <button class="btn" data-next="cake">One last birthday wish →</button>
+ </div>
+</section>
+
+<section class="screen" id="cake">
+ <div class="panel">
+  <div class="eyebrow">Make a birthday wish</div><h2>A cake just for you 🎂</h2>
+  <p>Close your eyes, make a wish, and tap the button to blow out your candle.</p>
+  <div class="cake-wrap"><div class="cake"><div class="flame" id="flame"></div><div class="candle"></div><div class="layer"></div><div class="plate"></div></div></div>
+  <button class="btn" id="blow">Blow out the candle ✨</button>
+  <p class="script hidden" id="wish">May every beautiful wish find its way to you. Happy birthday, Bubu! 💗</p>
+  <button class="btn hidden" id="finish" data-next="final">Open your final surprise →</button>
+ </div>
+</section>
+
+<section class="screen" id="final">
+ <div class="panel">
+  <div class="decor">♡ ✧ ♡ ✧ ♡</div><div class="eyebrow">For you, today and always</div>
+  <h1 class="final">Happy Birthday,<br>my Bubu! 💗</h1>
+  <p>You make my world a little softer, brighter, and happier. I hope this little corner of the internet reminds you how special you are to me.</p>
+  <p class="script">Here's to you, to us, and to all the lovely moments still ahead. ♡</p>
+  <div class="decor">∞</div>
+  <button class="btn secondary" onclick="location.reload()">Relive the surprise ↺</button>
+ </div>
+</section>
+
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='scratch')initScratch();}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.next)));
+document.getElementById('unlock').addEventListener('click',()=>{
+ const v=document.getElementById('password').value.trim().toLowerCase();
+ if(v==='bubu'||v==='aishwarya'){show('intro');startHearts();}
+ else document.getElementById('passError').textContent='Not quite, my love. Try the hint again 💗';
+});
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlock').click()});
+function startHearts(){setInterval(()=>{if(document.hidden)return;const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(6+Math.random()*6)+'s';document.getElementById('hearts').appendChild(h);setTimeout(()=>h.remove(),12500)},650)}
+startHearts();
+
+// A gentle original melody made in-browser; starts only after the visitor taps Play.
+let audioCtx=null, musicTimer=null, musicOn=false, noteIndex=0;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,587.33];
+function playNote(){
+ if(!musicOn||!audioCtx)return;
+ const t=audioCtx.currentTime, osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=notes[noteIndex++%notes.length];
+ gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.055,t+.04);gain.gain.exponentialRampToValueAtTime(.0001,t+.48);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.5);
+}
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+ const btn=document.getElementById('musicBtn');
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')await audioCtx.resume();
+ musicOn=!musicOn;
+ if(musicOn){playNote();musicTimer=setInterval(playNote,520);btn.textContent='♫ Pause music'}
+ else{clearInterval(musicTimer);btn.textContent='♫ Play music'}
+});
+
+// Scratch-card canvas works with mouse and touch.
+let scratchReady = false;
+
+function initScratch() {
+    const canvas = document.getElementById("scratchCanvas");
+    const box = canvas.parentElement;
+
+    const rect = box.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    canvas.style.width = rect.width + "px";
+    canvas.style.height = rect.height + "px";
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Pink scratch coating
+    const gradient = ctx.createLinearGradient(
+        0, 0, rect.width, rect.height
+    );
+
+    gradient.addColorStop(0, "#ed9db9");
+    gradient.addColorStop(1, "#d86d96");
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "16px Georgia";
+    ctx.textAlign = "center";
+    ctx.fillText(
+        "♡ SCRATCH HERE ♡",
+        rect.width / 2,
+        rect.height / 2
+    );
+
+    // Erase when scratching
+    ctx.globalCompositeOperation = "destination-out";
+
+    let drawing = false;
+
+    function getPosition(e) {
+        const r = canvas.getBoundingClientRect();
+
+        return {
+            x: e.clientX - r.left,
+            y: e.clientY - r.top
+        };
+    }
+
+    function erase(e) {
+        if (!drawing) return;
+
+        e.preventDefault();
+
+        const pos = getPosition(e);
+
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 25, 0, Math.PI * 2);
+        ctx.fill();
+
+        document.getElementById("scratchHint").textContent =
+            "Keep scratching! Your surprise is underneath 💗";
+    }
+
+    canvas.addEventListener("pointerdown", function(e) {
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        erase(e);
+    });
+
+    canvas.addEventListener("pointermove", erase);
+
+    canvas.addEventListener("pointerup", function() {
+        drawing = false;
+    });
+
+    canvas.addEventListener("pointercancel", function() {
+        drawing = false;
+    });
+
+    scratchReady = true;
+}
+window.addEventListener('resize',()=>{if(document.getElementById('scratch').classList.contains('active')){scratchReady=false;initScratch()}});
+document.getElementById('blow').addEventListener('click',()=>{
+ document.getElementById('flame').classList.add('out');
+ document.getElementById('wish').classList.remove('hidden');
+ document.getElementById('finish').classList.remove('hidden');
+ document.getElementById('blow').disabled=true;
+ document.getElementById('blow').textContent='Wish sent into the universe 💫';
+});
+</script>
+</body>
+</html>
